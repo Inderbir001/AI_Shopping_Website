@@ -1,0 +1,21 @@
+{
+  "name": "ai-shopping-system",
+  "version": "1.0.0",
+  "description": "AI-based shopping website with smart recommendations and conversational shopping assistant.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "ai",
+    "shopping",
+    "ecommerce",
+    "assistant"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

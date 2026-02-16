@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NovaCart - Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="topbar container">
+        <a class="logo" href="/">NovaCart<span>AI</span></a>
+        <form class="header-search" action="/shop.html" method="GET">
+          <input name="q" type="text" placeholder="Search products, categories, brands" />
+          <button type="submit">Search</button>
+        </form>
+        <nav class="header-actions">
+          <a href="/">Storefront</a>
+          <a href="/account.html">Customer Account</a>
+          <button id="adminLogoutBtn" class="link-btn" hidden>Admin Logout</button>
+        </nav>
+      </div>
+      <div class="subbar">
+        <div class="container subbar-links">
+          <a href="/">Home</a>
+          <a href="/shop.html">Shop</a>
+          <a href="/admin.html">Admin</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container page admin-layout">
+      <section class="module admin-auth" id="adminAuthPanel">
+        <h2>Admin Login</h2>
+        <p class="muted">Use admin credentials from README or env config.</p>
+        <div class="stack form-card">
+          <input id="adminEmailInput" type="email" placeholder="Admin email" />
+          <input id="adminPasswordInput" type="password" placeholder="Admin password" />
+          <button id="adminLoginBtn">Login</button>
+        </div>
+      </section>
+
+      <section class="module" id="adminConsole" hidden>
+        <div class="panel-title-row">
+          <h2>Admin Dashboard</h2>
+          <p id="adminMe" class="muted"></p>
+        </div>
+        <div id="dashboardStats" class="admin-stats"></div>
+      </section>
+
+      <section class="module" id="productPanel" hidden>
+        <h2>Product Control</h2>
+        <p class="muted">Create, update stock, archive, restore, or hard delete products.</p>
+
+        <div class="admin-create-grid">
+          <input id="pName" type="text" placeholder="Name" />
+          <input id="pCategory" type="text" placeholder="Category" />
+          <input id="pPrice" type="number" min="0" step="0.01" placeholder="Price" />
+          <input id="pStock" type="number" min="0" placeholder="Stock" />
+          <input id="pSku" type="text" placeholder="SKU (optional)" />
+          <input id="pImage" type="text" placeholder="Image URL (optional)" />
+          <input id="pImageFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="span-2" />
+          <input id="pVibe" type="text" placeholder="Vibe tags comma separated" class="span-2" />
+          <textarea id="pDesc" rows="3" placeholder="Description"></textarea>
+          <button id="createProductBtn" class="span-2">Create Product</button>
+        </div>
+
+        <div class="admin-toolbar">
+          <input id="adminProductSearch" type="text" placeholder="Search products" />
+          <select id="adminProductStatus">
+            <option value="all">All</option>
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+          </select>
+          <button id="refreshProductsBtn">Refresh Products</button>
+        </div>
+
+        <div id="adminProductsTable" class="admin-table-wrap"></div>
+      </section>
+
+      <section class="module" id="userPanel" hidden>
+        <h2>User Management</h2>
+        <div id="adminUsersTable" class="admin-table-wrap"></div>
+      </section>
+
+      <section class="module" id="orderPanel" hidden>
+        <h2>Order Management</h2>
+        <div class="admin-toolbar">
+          <select id="orderStatusFilter">
+            <option value="">All statuses</option>
+            <option value="paid">Paid</option>
+            <option value="processing">Processing</option>
+            <option value="shipped">Shipped</option>
+            <option value="delivered">Delivered</option>
+            <option value="cancelled">Cancelled</option>
+            <option value="refunded">Refunded</option>
+          </select>
+          <button id="refreshOrdersBtn">Refresh Orders</button>
+        </div>
+        <div id="adminOrdersTable" class="admin-table-wrap"></div>
+      </section>
+    </main>
+
+    <div id="editModal" class="modal-backdrop" hidden>
+      <section class="modal-card">
+        <div class="panel-title-row">
+          <h3>Edit Product</h3>
+          <button id="closeEditModalBtn" class="link-btn modal-close">Close</button>
+        </div>
+        <div class="admin-create-grid">
+          <input id="eName" type="text" placeholder="Name" />
+          <input id="eCategory" type="text" placeholder="Category" />
+          <input id="ePrice" type="number" min="0" step="0.01" placeholder="Price" />
+          <input id="eStock" type="number" min="0" placeholder="Stock" />
+          <input id="eSku" type="text" placeholder="SKU" />
+          <input id="eImageUrl" type="text" placeholder="Image URL" />
+          <input id="eVibe" type="text" placeholder="Vibe tags comma separated" class="span-2" />
+          <input id="eImageFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="span-2" />
+          <textarea id="eDesc" rows="3" placeholder="Description"></textarea>
+          <button id="saveEditBtn" class="span-2">Save Changes</button>
+        </div>
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <h4>Admin</h4>
+          <a href="/admin.html">Dashboard</a>
+          <a href="/shop.html">Storefront</a>
+        </div>
+        <div>
+          <h4>System</h4>
+          <a href="/account.html">Customer Portal</a>
+          <a href="/cart.html">Checkout</a>
+        </div>
+        <div>
+          <h4>Docs</h4>
+          <a href="/admin.html">Admin Guide</a>
+        </div>
+      </div>
+      <p class="copyright">© 2026 NovaCart AI Admin</p>
+    </footer>
+
+    <script src="admin.js"></script>
+  </body>
+</html>
