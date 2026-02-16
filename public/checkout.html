@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NovaCart - Checkout</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="topbar container">
+        <a class="logo" href="/">NovaCart<span>AI</span></a>
+        <form class="header-search" action="/shop.html" method="GET">
+          <input name="q" type="text" placeholder="Search products, categories, brands" />
+          <button type="submit">Search</button>
+        </form>
+        <nav class="header-actions">
+          <a id="accountLink" href="/account.html">Hello, Sign in</a>
+          <a href="/account.html#orders">Orders</a>
+          <a class="cart-link" href="/cart.html">Cart <b data-cart-count>0</b></a>
+          <button id="logoutBtn" class="link-btn" hidden>Logout</button>
+        </nav>
+      </div>
+      <div class="subbar">
+        <div class="container subbar-links">
+          <a href="/">Home</a>
+          <a href="/shop.html">Shop</a>
+          <a href="/cart.html">Cart</a>
+          <a href="/checkout.html">Checkout</a>
+          <a href="/account.html">Your Account</a>
+          <a href="/admin.html">Admin</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container page checkout-layout">
+      <section class="module">
+        <h2>Shipping Details</h2>
+        <div class="admin-create-grid">
+          <input id="fullName" type="text" placeholder="Full Name" />
+          <input id="phone" type="text" placeholder="Phone (optional)" />
+          <input id="addressLine1" type="text" placeholder="Address Line 1" class="span-2" />
+          <input id="addressLine2" type="text" placeholder="Address Line 2 (optional)" class="span-2" />
+          <input id="city" type="text" placeholder="City" />
+          <input id="state" type="text" placeholder="State" />
+          <input id="postalCode" type="text" placeholder="Postal Code" />
+          <input id="country" type="text" placeholder="Country" value="India" />
+        </div>
+
+        <h3>Payment Method</h3>
+        <select id="paymentMethod" class="checkout-select">
+          <option value="card">Card</option>
+          <option value="upi">UPI</option>
+          <option value="paypal">PayPal</option>
+          <option value="wallet">Wallet</option>
+          <option value="cod">Cash on Delivery</option>
+        </select>
+      </section>
+
+      <aside class="module summary-box">
+        <h3>Order Summary</h3>
+        <div id="checkoutItems" class="stack"></div>
+        <p id="checkoutTotal" class="detail-price">$0.00</p>
+        <button id="placeOrderBtn">Place Order</button>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <h4>Get to Know Us</h4>
+          <a href="/account.html">Your Account</a>
+          <a href="/account.html#orders">Your Orders</a>
+        </div>
+        <div>
+          <h4>Make Money</h4>
+          <a href="/shop.html">Sell on NovaCart</a>
+          <a href="/shop.html">Affiliate Products</a>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <a href="/cart.html">Cart</a>
+          <a href="/checkout.html">Checkout</a>
+        </div>
+      </div>
+      <p class="copyright">© 2026 NovaCart AI</p>
+    </footer>
+
+    <script src="common.js"></script>
+    <script src="checkout.js"></script>
+  </body>
+</html>

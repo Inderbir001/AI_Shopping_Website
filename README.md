@@ -2,6 +2,9 @@
 
 Multi-page AI shopping website with an Amazon-style marketplace layout.
 
+Detailed beginner documentation:
+- `docs/BEGINNER_GUIDE.md`
+
 ## Run
 
 ```bash
@@ -16,6 +19,7 @@ Open `http://localhost:3000`.
 - `/` Home page with hero, featured products, and AI assistant
 - `/shop.html` Product listing with filters, sorting, and AI query box
 - `/cart.html` Cart management and checkout
+- `/checkout.html` Shipping + payment checkout page
 - `/account.html` Login/register, personalized picks, and order history
 - `/product.html?id=<productId>` Product details page with Add to Cart and Buy Now
 - `/admin.html` Admin dashboard UI for product, user, order, and platform control

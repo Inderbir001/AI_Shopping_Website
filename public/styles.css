@@ -459,6 +459,20 @@ pre {
   cursor: pointer;
 }
 
+.checkout-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 16px;
+}
+
+.checkout-select {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  background: #fff;
+}
+
 .site-footer {
   background: #131a22;
   color: #ddd;
@@ -513,7 +527,8 @@ pre {
   .shop-layout,
   .cart-layout,
   .account-layout,
-  .product-detail {
+  .product-detail,
+  .checkout-layout {
     grid-template-columns: 1fr;
   }
 }

@@ -57,13 +57,7 @@ cartList.addEventListener("click", async (event) => {
 });
 
 checkoutBtn.addEventListener("click", async () => {
-  try {
-    const data = await Nova.api("/api/checkout", { method: "POST" });
-    alert(`Order #${data.order.id} placed successfully.`);
-    await Promise.all([loadCart(), Nova.updateCartBadge()]);
-  } catch (error) {
-    alert(error.message);
-  }
+  window.location.href = "/checkout.html";
 });
 
 (async function init() {

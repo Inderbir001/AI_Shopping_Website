@@ -82,10 +82,7 @@ async function loadProduct(productId) {
     document.getElementById("buyNowBtn")?.addEventListener("click", async () => {
       try {
         await addToCart(p.id, 1);
-        await Nova.api("/api/checkout", { method: "POST" });
-        await Nova.updateCartBadge();
-        alert("Order placed successfully.");
-        window.location.href = "/account.html#orders";
+        window.location.href = "/checkout.html";
       } catch (error) {
         alert(error.message);
       }

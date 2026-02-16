@@ -450,6 +450,7 @@ const ORDER_STATUSES = [
   "cancelled",
   "refunded"
 ];
+const PAYMENT_METHODS = ["card", "upi", "paypal", "cod", "wallet", "unprovided"];
 
 async function callOpenAIShoppingAssistant(userMessage, picks, user) {
   if (!OPENAI_API_KEY) return null;
@@ -1009,6 +1010,36 @@ app.post("/api/checkout", requireAuth, (req, res) => {
   const cart = getCartDetail(req.user);
   if (!cart.items.length) return res.status(400).json({ error: "Cart is empty" });
 
+  const inputShipping = req.body?.shippingAddress || null;
+  const inputPaymentMethod = String(req.body?.paymentMethod || "unprovided").trim().toLowerCase();
+  if (!PAYMENT_METHODS.includes(inputPaymentMethod)) {
+    return res.status(400).json({ error: `paymentMethod must be one of: ${PAYMENT_METHODS.join(", ")}` });
+  }
+
+  let shippingAddress = null;
+  if (inputShipping) {
+    shippingAddress = {
+      fullName: String(inputShipping.fullName || "").trim(),
+      addressLine1: String(inputShipping.addressLine1 || "").trim(),
+      addressLine2: String(inputShipping.addressLine2 || "").trim(),
+      city: String(inputShipping.city || "").trim(),
+      state: String(inputShipping.state || "").trim(),
+      postalCode: String(inputShipping.postalCode || "").trim(),
+      country: String(inputShipping.country || "").trim()
+    };
+
+    if (
+      !shippingAddress.fullName ||
+      !shippingAddress.addressLine1 ||
+      !shippingAddress.city ||
+      !shippingAddress.state ||
+      !shippingAddress.postalCode ||
+      !shippingAddress.country
+    ) {
+      return res.status(400).json({ error: "Incomplete shippingAddress details" });
+    }
+  }
+
   for (const item of cart.items) {
     if (!item.isActive) return res.status(400).json({ error: `${item.name} is currently unavailable` });
     if (item.quantity > item.stock) {
@@ -1035,6 +1066,8 @@ app.post("/api/checkout", requireAuth, (req, res) => {
     })),
     total: cart.total,
     status: "paid",
+    paymentMethod: inputPaymentMethod,
+    shippingAddress,
     inventoryAdjusted: true,
     createdAt: nowISO(),
     updatedAt: nowISO()
